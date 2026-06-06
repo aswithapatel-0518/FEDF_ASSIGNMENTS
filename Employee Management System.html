@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management System</title>
+</head>
+
+<body>
+
+<h2>Employee Management System</h2>
+
+<input type="number" id="id" placeholder="Enter Employee ID">
+
+<input type="text" id="name" placeholder="Enter Employee Name">
+
+<input type="text" id="position" placeholder="Enter Position">
+
+<br><br>
+
+<button onclick="getEmployee()">GET Employee</button>
+
+<button onclick="addEmployee()">POST Employee</button>
+
+<button onclick="updateEmployee()">PUT Employee</button>
+
+<button onclick="deleteEmployee()">DELETE Employee</button>
+
+<h3>Output:</h3>
+
+<div id="output"></div>
+
+<script>
+
+const api = "https://jsonplaceholder.typicode.com/users";
+
+// GET
+function getEmployee() {
+
+    const id = document.getElementById("id").value;
+
+    fetch(`${api}/${id}`)
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        document.getElementById("output").innerHTML = `
+            <h3>Employee Details</h3>
+
+            <p>
+                ID : ${data.id} <br>
+                Name : ${data.name} <br>
+                Position : Employee
+            </p>
+        `;
+    })
+
+    .catch(error => {
+
+        document.getElementById("output").innerHTML = "Error Fetching Employee";
+    });
+}
+
+// POST
+function addEmployee() {
+
+    const id = document.getElementById("id").value;
+
+    const name = document.getElementById("name").value;
+
+    const position = document.getElementById("position").value;
+
+    fetch(api, {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            id: id,
+            name: name,
+            position: position
+        })
+    })
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        document.getElementById("output").innerHTML = `
+            <h3>Employee Added Successfully</h3>
+
+            <p>
+                ID : ${id} <br>
+                Name : ${data.name} <br>
+                Position : ${data.position}
+            </p>
+        `;
+    })
+
+    .catch(error => {
+
+        document.getElementById("output").innerHTML = "Error Adding Employee";
+    });
+}
+
+// PUT
+function updateEmployee() {
+
+    const id = document.getElementById("id").value;
+
+    const name = document.getElementById("name").value;
+
+    const position = document.getElementById("position").value;
+
+    fetch(`${api}/${id}`, {
+
+        method: "PUT",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            id: id,
+            name: name,
+            position: position
+        })
+    })
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        document.getElementById("output").innerHTML = `
+            <h3>Employee Updated Successfully</h3>
+
+            <p>
+                ID : ${data.id} <br>
+                Name : ${data.name} <br>
+                Position : ${data.position}
+            </p>
+        `;
+    })
+
+    .catch(error => {
+
+        document.getElementById("output").innerHTML = "Error Updating Employee";
+    });
+}
+
+// DELETE
+function deleteEmployee() {
+
+    const id = document.getElementById("id").value;
+
+    fetch(`${api}/${id}`, {
+
+        method: "DELETE"
+    })
+
+    .then(() => {
+
+        document.getElementById("output").innerHTML = `
+            <h3>Employee Deleted Successfully</h3>
+
+            <p>
+                Employee ID ${id} deleted successfully.
+            </p>
+        `;
+    })
+
+    .catch(error => {
+
+        document.getElementById("output").innerHTML = "Error Deleting Employee";
+    });
+}
+
+</script>
+
+</body>
+</html>

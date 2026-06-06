@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<head>
+    <title>Employee details</title>
+</head>
+<body>
+    <h1>Employee Information</h1>
+    <button onclick="ShowDetails()">Show</button>
+    <p id="result"></p>
+    <script>
+        function ShowDetails(){
+            class Employee{
+                constructor(name,BasicSalary,...allowances){
+                    this.name=name;
+                    this.BasicSalary=BasicSalary;
+                    this.allowances=allowances;
+                }
+            }
+            let emp=new Employee("Aswitha",30000,5000,3000,2000);
+            let{name,BasicSalary,allowances}=emp;
+//Before Destructuring
+// Suppose object is:
+// let emp = {
+//     name: "Aswitha",
+//     basicSalary: 30000,
+//     allowances: [5000,2000,3000]
+// };
+// Normally we access values like this:
+// emp.name
+// emp.basicSalary
+// emp.allowances
+// or store them separately:
+// let name = emp.name;
+// let basicSalary = emp.basicSalary;
+// let allowances = emp.allowances;
+// Using Object Destructuring
+// Instead of writing all that,
+// we write:
+// let {name, basicSalary, allowances} = emp;
+// JavaScript automatically does:
+// let name = emp.name;
+// let basicSalary = emp.basicSalary;
+// let allowances = emp.allowances;
+            let totalSalary=()=>{
+                let totalAllowances=0;
+                for(let amount of allowances){
+                    totalAllowances+=amount;
+                }
+                return BasicSalary+totalAllowances;
+            };
+            document.getElementById("result").innerHTML="<p>Employee Name: "+name+"<br>"+
+                "Basic Salary: "+BasicSalary+"<br>"+
+                "Total Salary: "+totalSalary()+"<br>";
+
+        }
+    </script>
+</body>
+</html>
+

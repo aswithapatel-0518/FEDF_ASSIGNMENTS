@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Queue Program</title>
+    </head>
+    <body>
+        <h1>Customer display details using queue</h1>
+        <button onclick="addcustomer()">Add</button>
+        <button onclick="removecustomer()">Remove</button>
+        <button onclick="firstcustomer()">FirstCustomer</button>
+        <button onclick="totalcoun()">Total</button>
+        <p id="result"></p>
+        <script>
+            let queue=[];
+            function addcustomer(){
+                let name=prompt("Enter your Name");
+                queue.push(name);
+                document.getElementById("result").innerHTML=name+" Name added successfully";
+            }
+            function removecustomer(){
+                let removed=queue.shift();
+                document.getElementById("result").innerHTML=removed+" Name removed successfully";
+            }
+            function firstcustomer(){
+                document.getElementById("result").innerHTML=queue[0]+" is the first customer in the queue"
+            }
+            function totalcoun(){
+                document.getElementById("result").innerHTML=queue.length+" is the total count"
+            }
+            </script>
+    </body>
+</html>

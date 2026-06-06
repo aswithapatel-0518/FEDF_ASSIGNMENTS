@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Records</title>
+</head>
+<body>
+
+    <h2>Student List</h2>
+
+    <div id="students"></div>
+
+    <button onclick="directDOM()">Direct DOM Update</button>
+
+    <button onclick="virtualDOM()">Virtual DOM Update</button>
+
+    <p id="msg"></p>
+
+    <script>
+
+        let students = [
+            "Asha",
+            "Ravi",
+            "Kiran",
+            "Meena",
+            "John",
+            "Sai",
+            "Priya",
+            "Rahul",
+            "David",
+            "Anu"
+        ];
+
+        // Initial Display
+        function displayStudents(){
+
+            let output = "";
+
+            for(let name of students){
+                output += "<p>" + name + "</p>";
+            }
+
+            document.getElementById("students").innerHTML = output;
+        }
+
+        displayStudents();
+
+        // Direct DOM
+        function directDOM(){
+
+            students[1] = "Ramesh";
+            students[4] = "Kavya";
+
+            // Entire list updates again
+            displayStudents();
+
+            document.getElementById("msg").innerHTML =
+            "Direct DOM: Entire list re-rendered";
+        }
+
+        // Virtual DOM
+        function virtualDOM(){
+
+            students[2] = "Suresh";
+
+            // Only one record updated
+            let all = document.getElementById("students").children;
+
+            all[2].innerHTML = students[2];
+            document.getElementById("msg").innerHTML =
+            "Virtual DOM: Only changed record updated";
+        }
+
+    </script>
+
+</body>
+</html>
+

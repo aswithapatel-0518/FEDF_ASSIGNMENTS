@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Book Management</title>
+</head>
+
+<body>
+
+<h2>Library Book Management Using Promises</h2>
+
+<input type="number" id="id" placeholder="Enter Book ID">
+
+<input type="text" id="title" placeholder="Enter Book Title">
+
+<br><br>
+
+<button onclick="getBook()">GET Book</button>
+
+<button onclick="addBook()">POST Book</button>
+
+<button onclick="updateBook()">PUT Book</button>
+
+<button onclick="deleteBook()">DELETE Book</button>
+
+<h3>Output:</h3>
+
+<div id="output"></div>
+
+<script>
+
+const api = "https://jsonplaceholder.typicode.com/posts";
+
+// GET BOOK
+function getBook() {
+
+    const id = document.getElementById("id").value;
+
+    fetch(`${api}/${id}`)
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        document.getElementById("output").innerHTML = `
+            <h3>Book Details</h3>
+
+            <p>
+                Book ID : ${data.id} <br>
+                Book Title : ${data.title}
+            </p>
+        `;
+    })
+
+    .catch(error => {
+
+        document.getElementById("output").innerHTML =
+        "Error Fetching Book";
+    });
+}
+
+// POST BOOK
+function addBook() {
+
+    const id = document.getElementById("id").value;
+
+    const title = document.getElementById("title").value;
+
+    fetch(api, {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            id: id,
+            title: title
+        })
+    })
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        document.getElementById("output").innerHTML = `
+            <h3>Book Added Successfully</h3>
+
+            <p>
+                Book ID : ${id} <br>
+                Book Title : ${data.title}
+            </p>
+        `;
+    })
+
+    .catch(error => {
+
+        document.getElementById("output").innerHTML =
+        "Error Adding Book";
+    });
+}
+
+// PUT BOOK
+function updateBook() {
+
+    const id = document.getElementById("id").value;
+
+    const title = document.getElementById("title").value;
+
+    fetch(`${api}/${id}`, {
+
+        method: "PUT",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            id: id,
+            title: title
+        })
+    })
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        document.getElementById("output").innerHTML = `
+            <h3>Book Updated Successfully</h3>
+
+            <p>
+                Book ID : ${data.id} <br>
+                Book Title : ${data.title}
+            </p>
+        `;
+    })
+
+    .catch(error => {
+
+        document.getElementById("output").innerHTML =
+        "Error Updating Book";
+    });
+}
+
+// DELETE BOOK
+function deleteBook() {
+
+    const id = document.getElementById("id").value;
+
+    fetch(`${api}/${id}`, {
+
+        method: "DELETE"
+    })
+
+    .then(() => {
+
+        document.getElementById("output").innerHTML = `
+            <h3>Book Deleted Successfully</h3>
+
+            <p>
+                Book ID ${id} deleted successfully.
+            </p>
+        `;
+    })
+
+    .catch(error => {
+
+        document.getElementById("output").innerHTML =
+        "Error Deleting Book";
+    });
+}
+
+</script>
+
+</body>
+</html>

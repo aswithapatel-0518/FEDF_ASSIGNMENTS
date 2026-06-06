@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Real DOM vs Virtual DOM</title>
+  <style>
+    body {
+      font-family: Arial;
+      margin: 20px;
+    }
+
+    .container {
+      display: flex;
+      gap: 40px;
+    }
+
+    .box {
+      border: 2px solid #333;
+      padding: 20px;
+      width: 300px;
+    }
+
+    button {
+      padding: 8px 15px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    h2 {
+      color: darkblue;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Real DOM vs Virtual DOM Demo</h1>
+
+  <div class="container">
+
+    <!-- Real DOM Section -->
+    <div class="box">
+      <h2>Real DOM</h2>
+      <div id="realDOM"></div>
+      <button onclick="updateRealDOM()">Update Real DOM Counter</button>
+    </div>
+
+    <!-- Virtual DOM Section -->
+    <div class="box">
+      <h2>Virtual DOM</h2>
+      <div id="virtualDOM">
+        <p>Counter: <span id="virtualCount">0</span></p>
+      </div>
+      <button onclick="updateVirtualDOM()">Update Virtual DOM Counter</button>
+    </div>
+
+  </div>
+
+  <script>
+
+    // -----------------------------
+    // REAL DOM IMPLEMENTATION
+    // Entire UI gets re-rendered
+    // -----------------------------
+
+    let realCount = 0;
+
+    function renderRealDOM() {
+
+      console.log("Real DOM: Entire UI Re-rendered");
+
+      document.getElementById("realDOM").innerHTML = `
+        <p>Counter: ${realCount}</p>
+        <p>Current Time: ${new Date().toLocaleTimeString()}</p>
+      `;
+    }
+
+    function updateRealDOM() {
+      realCount++;
+      renderRealDOM();
+    }
+
+    // Initial render
+    renderRealDOM();
+
+
+    // -----------------------------
+    // VIRTUAL DOM IMPLEMENTATION
+    // Only changed element updates
+    // -----------------------------
+
+    let virtualCount = 0;
+
+    function updateVirtualDOM() {
+
+      virtualCount++;
+
+      console.log("Virtual DOM: Only Counter Updated");
+
+      // Only update changed node
+      document.getElementById("virtualCount").textContent = virtualCount;
+    }
+
+  </script>
+
+</body>
+</html>

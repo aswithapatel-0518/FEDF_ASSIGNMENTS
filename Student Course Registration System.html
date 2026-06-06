@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Registration Portal</title>
+</head>
+
+<body>
+
+<h2>Student Course Registration System</h2>
+
+<input type="number" id="id" placeholder="Enter Course ID">
+
+<input type="text" id="student" placeholder="Enter Student Name">
+
+<input type="text" id="course" placeholder="Enter Course Name">
+
+<br><br>
+
+<button onclick="viewCourse()">VIEW Course</button>
+
+<button onclick="registerStudent()">REGISTER Student</button>
+
+<button onclick="updateRegistration()">UPDATE Registration</button>
+
+<button onclick="cancelRegistration()">CANCEL Registration</button>
+
+<h3>Output:</h3>
+
+<div id="output"></div>
+
+<script>
+
+const api = "https://jsonplaceholder.typicode.com/posts";
+
+// VIEW COURSE
+async function viewCourse() {
+
+    try {
+
+        const id = document.getElementById("id").value;
+
+        const response = await fetch(`${api}/${id}`);
+
+        const data = await response.json();
+
+        document.getElementById("output").innerHTML = `
+            <h3>Course Details</h3>
+
+            <p>
+                Course ID : ${data.id} <br>
+                Course Name : ${data.title}
+            </p>
+        `;
+
+    } catch(error) {
+
+        document.getElementById("output").innerHTML =
+        "Error Viewing Course";
+    }
+}
+
+// REGISTER STUDENT
+async function registerStudent() {
+
+    try {
+
+        const id = document.getElementById("id").value;
+
+        const student = document.getElementById("student").value;
+
+        const course = document.getElementById("course").value;
+
+        const response = await fetch(api, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                id: id,
+                student: student,
+                course: course
+            })
+        });
+
+        const data = await response.json();
+
+        document.getElementById("output").innerHTML = `
+            <h3>Student Registered Successfully</h3>
+
+            <p>
+                Course ID : ${id} <br>
+                Student Name : ${data.student} <br>
+                Course Name : ${data.course}
+            </p>
+        `;
+
+    } catch(error) {
+
+        document.getElementById("output").innerHTML =
+        "Error Registering Student";
+    }
+}
+
+// UPDATE REGISTRATION
+async function updateRegistration() {
+
+    try {
+
+        const id = document.getElementById("id").value;
+
+        const student = document.getElementById("student").value;
+
+        const course = document.getElementById("course").value;
+
+        const response = await fetch(`${api}/${id}`, {
+
+            method: "PUT",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                id: id,
+                student: student,
+                course: course
+            })
+        });
+
+        const data = await response.json();
+
+        document.getElementById("output").innerHTML = `
+            <h3>Registration Updated Successfully</h3>
+
+            <p>
+                Course ID : ${data.id} <br>
+                Student Name : ${data.student} <br>
+                Course Name : ${data.course}
+            </p>
+        `;
+
+    } catch(error) {
+
+        document.getElementById("output").innerHTML =
+        "Error Updating Registration";
+    }
+}
+
+// CANCEL REGISTRATION
+async function cancelRegistration() {
+
+    try {
+
+        const id = document.getElementById("id").value;
+
+        await fetch(`${api}/${id}`, {
+
+            method: "DELETE"
+        });
+
+        document.getElementById("output").innerHTML = `
+            <h3>Registration Cancelled Successfully</h3>
+
+            <p>
+                Course ID ${id} registration cancelled.
+            </p>
+        `;
+
+    } catch(error) {
+
+        document.getElementById("output").innerHTML =
+        "Error Cancelling Registration";
+    }
+}
+
+</script>
+
+</body>
+</html>

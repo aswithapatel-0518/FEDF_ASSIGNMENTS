@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Inventory System</title>
+</head>
+
+<body>
+
+<h2>Product Inventory System</h2>
+
+<input type="number" id="id" placeholder="Enter Product ID">
+
+<input type="text" id="name" placeholder="Enter Product Name">
+
+<br><br>
+
+<button onclick="getProduct()">GET Product</button>
+
+<button onclick="addProduct()">POST Product</button>
+
+<button onclick="updateProduct()">PUT Product</button>
+
+<button onclick="deleteProduct()">DELETE Product</button>
+
+<h3>Output:</h3>
+
+<div id="output"></div>
+
+<script>
+
+const api = "https://jsonplaceholder.typicode.com/posts";
+
+// GET PRODUCT
+async function getProduct() {
+
+    try {
+
+        const id = document.getElementById("id").value;
+
+        const response = await fetch(`${api}/${id}`);
+
+        const data = await response.json();
+
+        document.getElementById("output").innerHTML = `
+            <h3>Product Details</h3>
+
+            <p>
+                Product ID : ${data.id} <br>
+                Product Name : ${data.title}
+            </p>
+        `;
+
+    } catch(error) {
+
+        document.getElementById("output").innerHTML =
+        "Error Fetching Product";
+    }
+}
+
+// POST PRODUCT
+async function addProduct() {
+
+    try {
+
+        const id = document.getElementById("id").value;
+
+        const name = document.getElementById("name").value;
+
+        const response = await fetch(api, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                id: id,
+                title: name
+            })
+        });
+
+        const data = await response.json();
+
+        document.getElementById("output").innerHTML = `
+            <h3>Product Added Successfully</h3>
+
+            <p>
+                Product ID : ${id} <br>
+                Product Name : ${data.title}
+            </p>
+        `;
+
+    } catch(error) {
+
+        document.getElementById("output").innerHTML =
+        "Error Adding Product";
+    }
+}
+
+// PUT PRODUCT
+async function updateProduct() {
+
+    try {
+
+        const id = document.getElementById("id").value;
+
+        const name = document.getElementById("name").value;
+
+        const response = await fetch(`${api}/${id}`, {
+
+            method: "PUT",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                id: id,
+                title: name
+            })
+        });
+
+        const data = await response.json();
+
+        document.getElementById("output").innerHTML = `
+            <h3>Product Updated Successfully</h3>
+
+            <p>
+                Product ID : ${data.id} <br>
+                Product Name : ${data.title}
+            </p>
+        `;
+
+    } catch(error) {
+
+        document.getElementById("output").innerHTML =
+        "Error Updating Product";
+    }
+}
+
+// DELETE PRODUCT
+async function deleteProduct() {
+
+    try {
+
+        const id = document.getElementById("id").value;
+
+        await fetch(`${api}/${id}`, {
+
+            method: "DELETE"
+        });
+
+        document.getElementById("output").innerHTML = `
+            <h3>Product Deleted Successfully</h3>
+
+            <p>
+                Product ID ${id} deleted successfully.
+            </p>
+        `;
+
+    } catch(error) {
+
+        document.getElementById("output").innerHTML =
+        "Error Deleting Product";
+    }
+}
+
+</script>
+
+</body>
+</html>
